@@ -38,44 +38,36 @@ int totaler(int until)
 // 매개변수: 정수1, 정수2 int형
 // 매개변수3: 연산자, char형
 
-int clculater(int num1, char op, int num2)
+int clculater(int n1, char ch, int n2)
 {
-    int res = 0;
-    switch (op)
+    switch(ch)
     {
-    case '+':
-        res = num1 + num2;
-        break;
-
-    case '-':
-        res = num1 - num2;
-        break;
-
-    case '*':
-        res = num1 * num2;
-        break;
-
-    case '/':
-        if (!num2)   // !num2 = num2==0
-        {
-            printf("0으로 나눌수 없습니다.\n");
+        case('+'):
+            return n1+n2;
+        case('-'):
+            return n1-n2;
+        case('*'):
+            return n1*n2;
+        case('/'):
+                  if(!n2)
+                  {
+                    printf("0으로 못 나눔");
+                    return 0;
+                  }
+            return n1/n2;
+        case('%'):
+                  if(!n2)
+                  {
+                    printf("0으로 못 나눔");
+                    return 0;
+                  }
+            return n1%n2;
+        default:
+            printf("지원하지않는 연산자입니다.");
             return 0;
-        }
-        res = num1 / num2;
-        break;
 
-    case '%':
-        if (!num2)   // !num2 = num2==0
-        {
-            printf("0으로 나눌수 없습니다.\n");
-            return 0;
-        }
-        res = num1 % num2;
-        break;
 
-    default:
-        printf("지원하지 않는 연산자입니다\n");
-        return res;
+
     }
 }
 
@@ -112,8 +104,7 @@ int calc_price(int price)
 
 void odd_or_even(int n1, int n2)
 {
-    int sum = n1 + n2;
-    printf("%s\n", sum % 2 ? "홀수" : "짝수");
+    printf("%s\n",(n1+n2)%2 ? "홀수":"짝수");
 }
 
 // 알파벳 문자 한개를 매개변수로 받아서 
@@ -126,13 +117,17 @@ void odd_or_even(int n1, int n2)
 
 char change_case(char alpha)
 {
-    if (alpha >= 'a' && alpha < 'z') 
-        return alpha - 32;
-
-    if (alpha >= 'A' && alpha < 'Z')
-        return alpha + 32;
-
-    return 0;
+    if(alpha>='a' && alpha<='z')
+    {
+        return alpha-32;
+    }
+    else if(alpha>='A' && alpha<='Z')
+    {
+        return alpha+32;
+    }
+    else{
+        return 0;
+    }
 }
 
 
